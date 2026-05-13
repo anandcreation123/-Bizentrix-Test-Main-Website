@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}The Stack | Bizentrix Technologies{% endblock %}
+
+{% block content %}
+<main style="position:relative;min-height:100vh;">
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="giant-bg-text"><h1>BIZENTRIX TECHNOLOGIES</h1></div>
+    <div class="hero-content">
+      <div class="hero-line"></div>
+      <p class="hero-label">Technical Capabilities</p>
+      <h1 class="hero-title">Uncompromising execution.</h1>
+    </div>
+  </section>
+
+  <!-- Services Stack -->
+  <section style="padding:8rem 0;position:relative;z-index:10;border-top:1px solid rgba(255,255,255,0.05);background:rgba(2,6,23,0.4);backdrop-filter:blur(96px);">
+    <div class="container-xs">
+      <div class="services-stack">
+        {% for item in services %}
+        <div class="service-item fade-in-up delay-{{ forloop.counter }}">
+          <div class="service-number">{{ item.number }}</div>
+          <div class="service-content">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}

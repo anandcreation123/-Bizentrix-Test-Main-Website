@@ -1,0 +1,218 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <title>{% block title %}{{ title }} | Bizentrix Technologies{% endblock %}</title>
+  <meta name="description"
+    content="{% block meta_description %}Architecting digital momentum. Enterprise-grade software solutions engineered for scale, security, and unprecedented performance.{% endblock %}" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="{% static 'images/Logo.png' %}" type="image/png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- ══ BACKGROUND VIDEO ══════════════════════════════ -->
+  <div id="bg-video-wrapper">
+    <video id="bg-video" autoplay loop muted playsinline>
+      <source src="https://cdn.pixabay.com/video/2021/08/04/83864-585141155_large.mp4" type="video/mp4" />
+    </video>
+    <div id="bg-overlay-1"></div>
+    <div id="bg-overlay-2"></div>
+    <div id="bg-overlay-3"></div>
+    <div id="bg-color-cast"></div>
+    <div id="bg-glow"></div>
+  </div>
+
+  <!-- ══ INITIAL LOADER ════════════════════════════════ -->
+  <div id="initial-loader">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <img
+        src="{% if company_links and company_links.logo %}{{ company_links.logo.url }}{% else %}{% static 'images/Logo.png' %}{% endif %}"
+        alt="BIZENTRIX Logo" style="height:56px;width:auto;object-fit:contain;animation:pulse 2s infinite;" />
+      <h1 style="font-size:1.875rem;font-weight:700;letter-spacing:-0.025em;color:white;">BIZENTRIX TECHNOLOGIES</h1>
+    </div>
+    <div class="loader-bar-wrapper">
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- ══ MOUSE TRACKER ─────────────────────────────────-->
+  <div id="mouse-cursor"></div>
+  <div id="mouse-glow"></div>
+
+  <!-- ══ MAIN LAYOUT ═══════════════════════════════════ -->
+  <div style="position:relative;z-index:10;">
+
+    <!-- ── HEADER ──────────────────────────────────────── -->
+    <header id="site-header">
+      <div class="header-inner" style="position:relative;">
+        <div class="nav-pill">
+
+          <!-- Logo -->
+          <a href="{% url 'home' %}" class="logo-link">
+            <img
+              src="{% if company_links and company_links.logo %}{{ company_links.logo.url }}{% else %}{% static 'images/Logo.png' %}{% endif %}"
+              alt="BIZENTRIX Logo" />
+            <span class="logo-text">{% if company_links and company_links.name %}{{company_links.name}}{% else %}BIZENTRIX TECHNOLOGIES{% endif %}</span>
+          </a>
+
+          <!-- Desktop Nav -->
+          <nav class="desktop-nav">
+            <a href="{% url 'home' %}" class="nav-link">Home</a>
+            <a href="{% url 'about' %}" class="nav-link">About</a>
+            <a href="{% url 'services' %}" class="nav-link">Services</a>
+            <a href="{% url 'dashboard' %}" class="nav-link">Apply Now</a>
+          </nav>
+
+          <!-- Desktop CTA -->
+          <div class="desktop-cta">
+            <a href="{% url 'portfolio' %}" class="portfolio-link">Portfolio</a>
+            <a href="{% url 'contact' %}" class="btn btn-primary" style="font-size:0.875rem;padding:8px 20px;">Start
+              Project</a>
+          </div>
+
+          <!-- Mobile Toggle -->
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+            <span id="menu-icon-open"><i class="fa-solid fa-bars" style="font-size:1.5rem;"></i></span>
+            <span id="menu-icon-close" style="display:none;"><i class="fa-solid fa-xmark"
+                style="font-size:1.5rem;"></i></span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+          <div class="mobile-menu-links">
+            <a href="{% url 'home' %}" class="mobile-nav-link">Home</a>
+            <a href="{% url 'about' %}" class="mobile-nav-link">About</a>
+            <a href="{% url 'services' %}" class="mobile-nav-link">Services</a>
+            <a href="{% url 'portfolio' %}" class="mobile-nav-link">Portfolio</a>
+          </div>
+          <div class="mobile-menu-cta">
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-w-full" style="padding:12px 24px;">Start
+              Project</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── PAGE CONTENT ────────────────────────────────── -->
+    {% block content %}{% endblock %}
+
+    <!-- ── FOOTER ──────────────────────────────────────── -->
+    <footer>
+      <div class="bg-noise" style="position:absolute;inset:0;z-index:0;"></div>
+      <div class="footer-glow"></div>
+
+      <div class="container" style="position:relative;z-index:10;">
+        <div class="footer-grid">
+
+          <!-- Brand Column -->
+          <div class="footer-brand">
+            <a href="{% url 'home' %}"
+              style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:32px;">
+              <img
+                src="{% if company_links and company_links.logo %}{{ company_links.logo.url }}{% else %}{% static 'images/Logo.png' %}{% endif %}"
+                alt="BIZENTRIX Logo" style="height:40px;width:auto;object-fit:contain;" />
+              <span style="font-size:1.25rem;font-weight:800;letter-spacing:-0.025em;color:white;">{% if company_links and company_links.name %}{{company_links.name}}{% else %}BIZENTRIX TECHNOLOGIES{% endif %}</span>
+            </a>
+            <p>{% if company_links and company_links.description %}{{company_links.description}}{% else %}Architecting
+              digital momentum. We build enterprise-grade software solutions engineered for scale, security, and
+              unprecedented performance.{% endif %}</p>
+            <div class="social-links">
+              <a href="{% if company_links and company_links.Instagram %}{{company_links.Instagram}}{% else %}#{% endif %}"
+                target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="{% if company_links and company_links.Linkedin %}{{company_links.Linkedin}}{% else %}#{% endif %}"
+                target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="{% if company_links and company_links.whatsapp %}{{company_links.whatsapp}}{% else %}#{% endif %}"
+                target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-link">
+                <i class="fab fa-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Links Columns -->
+          <div class="footer-links-grid">
+            <div class="footer-col">
+              <h4>Company</h4>
+              <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'portfolio' %}">Portfolio</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Services</h4>
+              <ul>
+                {% for service in services %}
+                <li><a href="{% url 'services' %}">{{ service.title }}</a></li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Contact Column -->
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul class="footer-contact-list">
+              <li class="footer-contact-item">
+                <div class="contact-icon"><i class="far fa-envelope"></i></div>
+                <a href="mailto:{% if company_links and company_links.email %}{{company_links.email}}{% else %}info@bizentrix.com{% endif %}"
+                  class="contact-text">{% if company_links and company_links.email %}{{company_links.email}}{% else %}info@bizentrix.com{% endif %}</a>
+              </li>
+              <li class="footer-contact-item">
+                <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                <a href="tel:{% if company_links and company_links.Phonenumber %}{{company_links.Phonenumber}}{% else %}+916385162296{% endif %}"
+                  class="contact-text">{% if company_links and company_links.Phonenumber %}{{company_links.Phonenumber}}{% else %}+91 6385162296{% endif %}</a>
+              </li>
+              <li class="footer-contact-item">
+                <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                <span class="contact-text-plain">{% if company_links and company_links.location %}{{company_links.location}}{% else %}Hosur, Tamil Nadu, India{% endif %}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <div class="footer-bottom">
+          <p class="footer-copy">&copy; {% now "Y" %} Bizentrix Technologies Pvt Ltd. All rights reserved.</p>
+          <div class="footer-legal-links">
+            <a href="{% url 'privacy' %}">Privacy Policy</a>
+            <a href="{% url 'terms' %}">Terms &amp; Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /main layout -->
+
+  <!-- Main JS -->
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+
+</body>
+
+</html>

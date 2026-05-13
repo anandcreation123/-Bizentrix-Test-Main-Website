@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Contact Us | Bizentrix Technologies{% endblock %}
+{% block meta_description %}Get in touch with BIZENTRIX TECHNOLOGIES to start your project. We're based in Hosur, Tamil Nadu.{% endblock %}
+
+{% block content %}
+<main class="contact-page">
+
+  <!-- Hero -->
+  <section class="hero-section-half" style="margin-bottom:64px;">
+    <div class="giant-bg-text"><h1>CONNECT</h1></div>
+    <div class="hero-content" style="animation-delay:0.4s;">
+      <div class="hero-line" style="height:48px;"></div>
+      <p class="hero-label" style="margin-bottom:16px;">Get In Touch</p>
+      <h1 style="font-size:clamp(2rem,6vw,5rem);font-weight:500;color:white;letter-spacing:-0.04em;line-height:1.1;">
+        Let's Build Something<br/>
+        <span class="text-gradient">Extraordinary.</span>
+      </h1>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Left: Info Panel -->
+      <div class="fade-in-left">
+        <p class="contact-intro">
+          Ready to transform your vision into a world-class product? Reach out and our team will respond within 24 hours.
+        </p>
+
+        <ul class="contact-info-list">
+          <li class="contact-info-item">
+            <div class="contact-info-icon"><i class="far fa-envelope"></i></div>
+            <div>
+              <p class="contact-info-label">Email Us</p>
+              <a href="mailto:{% if company_links and company_links.email %}{{company_links.email}}{% else %}info@bizentrix.com{% endif %}" class="contact-text">{% if company_links and company_links.email %}{{company_links.email}}{% else %}info@bizentrix.com{% endif %}</a>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <p class="contact-info-label">Call Us</p>
+              <a href="tel:{% if company_links and company_links.Phonenumber %}{{company_links.Phonenumber}}{% else %}+916385162296{% endif %}" class="contact-info-value">{% if company_links and company_links.Phonenumber %}{{company_links.Phonenumber}}{% else %}+91 6385162296{% endif %}</a>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-location-dot"></i></div>
+            <div>
+              <p class="contact-info-label">Visit Us</p>
+              <p class="contact-info-value" style="cursor:default;">{% if company_links and company_links.location %}{{company_links.location}}{% else %}Hosur, Tamil Nadu, India{% endif %}</p>
+            </div>
+          </li>
+        </ul>
+
+        <div>
+          <p style="font-size:0.65rem;color:var(--slate-500);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:16px;">Follow Us</p>
+          <div style="display:flex;gap:12px;">
+            <a href="{% if company_links and company_links.Instagram %}{{company_links.Instagram}}{% else %}#{% endif %}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="{% if company_links and company_links.Linkedin %}{{company_links.Linkedin}}{% else %}#{% endif %}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="{% if company_links and company_links.whatsapp %}{{company_links.whatsapp}}{% else %}https://wa.me/916385162296{% endif %}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-link">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="bento-card form-card fade-in-up">
+        <h3>Send a Message</h3>
+
+        <!-- Error Banner -->
+        <div id="error-banner" class="error-banner" style="display:none;">
+          <i class="fas fa-circle-xmark" style="flex-shrink:0;font-size:1.25rem;"></i>
+          <p>Something went wrong. Please try again or email us directly.</p>
+          <button class="error-banner-close" id="error-close">✕</button>
+        </div>
+
+        <!-- Success State -->
+        <div id="success-state" class="success-state" style="display:none;">
+          <div class="success-icon"><i class="fas fa-circle-check"></i></div>
+          <h4>Message Sent!</h4>
+          <p>We've received your message and will get back to you within 24 hours.</p>
+          <button class="success-reset" id="reset-btn">Send another message</button>
+        </div>
+
+        <!-- Form -->
+        <div id="form-wrapper">
+          <form id="contact-form" novalidate>
+            {% csrf_token %}
+
+            <!-- Full Name -->
+            <div class="form-group">
+              <label class="form-label" for="fullName">Full Name</label>
+              <input class="form-input" id="fullName" name="fullName" type="text" placeholder="e.g. John Doe" autocomplete="name" />
+              <p class="form-error" id="error-fullName" style="display:none;"></p>
+            </div>
+
+            <!-- Email & Contact -->
+            <div class="form-row">
+              <div>
+                <label class="form-label" for="email">Email Address</label>
+                <input class="form-input" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+                <p class="form-error" id="error-email" style="display:none;"></p>
+              </div>
+              <div>
+                <label class="form-label" for="contact">Contact Number</label>
+                <input class="form-input" id="contact" name="contact" type="tel" placeholder="+91 XXXXX XXXXX" autocomplete="tel" />
+                <p class="form-error" id="error-contact" style="display:none;"></p>
+              </div>
+            </div>
+
+            <!-- Subject -->
+            <div class="form-group">
+              <label class="form-label" for="subject">Subject</label>
+              <input class="form-input" id="subject" name="subject" type="text" placeholder="e.g. Project Inquiry" />
+              <p class="form-error" id="error-subject" style="display:none;"></p>
+            </div>
+
+            <!-- Message -->
+            <div class="form-group">
+              <label class="form-label" for="message">
+                Message
+                <span class="form-label-optional">Optional</span>
+              </label>
+              <textarea class="form-input" id="message" name="message" rows="5"
+                placeholder="Tell us about your project, goals, or anything you'd like us to know..."></textarea>
+              <p class="form-error" id="error-message" style="display:none;"></p>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-submit" id="submit-btn">
+              <span id="submit-label">Send Message</span>
+            </button>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+{% endblock %}

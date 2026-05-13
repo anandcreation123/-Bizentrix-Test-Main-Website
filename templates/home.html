@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Architecting the Future | Bizentrix Technologies{% endblock %}
+
+{% block content %}
+<main style="position:relative;min-height:100vh;">
+
+  <!-- ══ HERO SECTION ══════════════════════════════════ -->
+  <section class="hero-section">
+    <div class="giant-bg-text"><h1>BIZENTRIX TECHNOLOGIES</h1></div>
+
+    <div class="hero-content">
+      <div class="hero-line"></div>
+      <p class="hero-label">{% if homepage_content and homepage_content.title %}{{homepage_content.title}}{% else %}Bizentrix Technologies Pvt Ltd{% endif %}</p>
+      <h1 class="hero-title">{% if homepage_content and homepage_content.heading %}{{homepage_content.heading}}{% else %}Architecting the future of enterprise software.{% endif %}</h1>
+      <p class="hero-subtitle">
+        {% if homepage_content and homepage_content.description %}{{homepage_content.description}}{% else %}We build custom software solutions engineered for scale, security, and unprecedented performance.{% endif %}
+      </p>
+      <a href="{% url 'services' %}" class="btn btn-glass" style="letter-spacing:0.05em;padding:12px 32px;">
+        Explore Capabilities
+      </a>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <span class="scroll-label">Scroll</span>
+      <div class="scroll-bar"><div class="scroll-bar-inner"></div></div>
+    </div>
+  </section>
+
+  <!-- ══ SCALE SECTION ═════════════════════════════════ -->
+  <section class="section-spacious section-bg-blur">
+    <div class="container">
+      <div class="scale-grid">
+
+        <div class="scale-text fade-in-left">
+  <h3 class="scale-heading">
+    Scale 
+    {% if homepage_content and homepage_content.heading2 %}
+        {{ homepage_content.heading2.split.0 }} <br/>
+        <span style="color:var(--primary-400);">
+            {{ homepage_content.heading2.split.1 }}
+        </span>
+    {% else %}
+        without <br/>
+        <span style="color:var(--primary-400);">friction.</span>
+    {% endif %}
+  </h3>
+          <p class="scale-p">
+        {% if homepage_content and homepage_content.description2 %}
+            {{ homepage_content.description2 }}
+        {% else %}
+            Our solutions are built to grow with your business, ensuring seamless scalability as your needs evolve.
+        {% endif %}
+          </p>
+          <a href="{% url 'about' %}" class="btn btn-outline" style="font-size:0.875rem;padding:12px 24px;">
+            Our Philosophy <i class="fas fa-arrow-right" style="margin-left:8px;"></i>
+          </a>
+        </div>
+
+        <div class="scale-image-wrapper fade-in-scale">
+          <div class="scale-image-container">
+            <div class="scale-image-overlay"></div>
+            <img
+              src="{% if homepage_content and homepage_content.image %}{{ homepage_content.image.url }}{% else %}{% static 'images/scale-image.jpg' %}{% endif %}"
+              alt="Server room infrastructure"
+            />
+          </div>
+          <div class="scale-image-glow"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES LIST ═════════════════════════════════ -->
+  <section class="section-spacious section-bg-darker">
+    <div class="container">
+
+      <div class="fade-in-up" style="margin-bottom:8rem;display:flex;flex-direction:column;gap:32px;">
+        <div style="display:flex;flex-direction:column;gap:32px;" class="services-header-row">
+  <h2 style="font-size:clamp(3rem,8vw,5rem);font-weight:500;color:white;letter-spacing:-0.04em;">
+    The 
+    {% if homepage_content and homepage_content.heading3 %}
+        {{ homepage_content.heading3.split.0 }}
+        <span style="color:var(--secondary-400);">
+            {{ homepage_content.heading3.split.1 }}
+        </span>
+    {% else %}
+        <span style="color:var(--secondary-400);">Ecosystem.</span>
+    {% endif %}
+  </h2>
+          <p style="color:var(--slate-400);font-size:1.125rem;max-width:28rem;font-weight:300;">
+            {% if homepage_content and homepage_content.description3 %}
+                {{ homepage_content.description3 }}
+            {% else %}
+                A comprehensive suite of services designed to drive your digital transformation.
+            {% endif %}
+          </p>
+        </div>
+      </div>
+
+      <div class="services-list">
+        {% for item in services %}
+        <a href="{% url 'services' %}" class="service-row fade-in-up delay-{{ forloop.counter }}" style="text-decoration:none;">
+          <span class="service-num">{{ item.number }}</span>
+          <h3 class="service-title">{{ item.title }}</h3>
+          <span class="service-desc">{{ item.description }}</span>
+        </a>
+        {% endfor %}
+      </div>
+
+    </div>
+  </section>
+
+</main>
+{% endblock %}

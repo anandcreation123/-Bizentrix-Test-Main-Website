@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}The Philosophy | Bizentrix Technologies{% endblock %}
+
+{% block content %}
+<main style="position:relative;min-height:100vh;">
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="giant-bg-text"><h1>ETHOS</h1></div>
+    <div class="hero-content">
+      <div class="hero-line"></div>
+      <p class="hero-label">{{ about.title}}</p>
+      <h1 class="hero-title">{{ about.heading }}</h1>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="section-spacious section-bg-blur">
+    <div class="container-xs">
+
+      <!-- Quote -->
+      <div class="fade-in-up" style="margin-bottom:12rem;">
+        <h3 class="about-quote">
+          {{about.description}}
+        </h3>
+      </div>
+
+      <!-- Values Grid -->
+      {% block values %}
+<div class="values-grid">
+  <div class="fade-in-left">
+    <h4 class="value-label" style="color:var(--secondary-400);">
+      {{ about.label }}
+    </h4>
+
+    <p class="value-title">
+      {{ about.caption }}.
+    </p>
+
+    <p class="value-text">
+      {{ about.summary }}
+    </p>
+  </div>
+</div>
+{% endblock %}
+        
+
+      <!-- Origin -->
+      <div class="origin-section fade-in-up">
+        <p class="origin-label">Origin</p>
+        <h3 class="origin-year">2026</h3>
+        <p class="origin-text">
+          Founded.<br/><br/>
+          <span class="origin-sub">
+            Bizentrix Technologies Pvt Ltd was born in a small Hosur office with 2 co-founders and a big dream.
+          </span>
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+{% endblock %}

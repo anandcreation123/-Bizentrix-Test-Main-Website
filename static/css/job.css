@@ -1,0 +1,217 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#081428;
+color:white;
+line-height:1.6;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#0c1f3d;
+position:sticky;
+top:0;
+box-shadow:0 2px 10px rgba(0,0,0,0.5);
+z-index:100;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:20px;
+font-weight:bold;
+}
+
+.logo img{
+width:40px;
+}
+
+.nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+transition:0.3s;
+}
+
+.nav a:hover{
+color:#4da3ff;
+}
+
+
+/* SUMMARY */
+
+.summary{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.card{
+background:#0e2245;
+padding:25px;
+border-radius:10px;
+text-align:center;
+transition:0.3s;
+box-shadow:0 4px 12px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.icon{
+font-size:30px;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:28px;
+font-weight:bold;
+}
+
+
+/* JOB SECTION */
+
+.job-section{
+padding:40px;
+}
+
+.job-title{
+font-size:36px;
+margin-bottom:20px;
+color:#4da3ff;
+}
+
+.job-block{
+margin-bottom:30px;
+}
+
+.job-block h2{
+margin-bottom:10px;
+color:#cdd9ff;
+}
+
+.job-block ul{
+padding-left:20px;
+}
+
+.skills{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.skills span{
+background:#0e2245;
+padding:6px 12px;
+border-radius:20px;
+font-size:14px;
+}
+
+.job-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:10px;
+}
+
+.benefits li{
+margin-bottom:8px;
+}
+
+
+/* APPLY */
+
+.apply-section{
+padding:40px;
+background:#0c1f3d;
+}
+
+form{
+display:flex;
+flex-direction:column;
+max-width:500px;
+}
+
+form input,
+form textarea{
+margin-bottom:10px;
+padding:12px;
+border:none;
+border-radius:5px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+button{
+padding:12px;
+background:#4da3ff;
+border:none;
+border-radius:5px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#2d7edb;
+}
+
+.error{
+color:red;
+font-size:12px;
+margin-bottom:5px;
+}
+
+#successMessage{
+color:lightgreen;
+margin-top:10px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.header{
+flex-direction:column;
+gap:10px;
+}
+
+.nav{
+display:flex;
+gap:15px;
+}
+
+.job-title{
+font-size:28px;
+}
+
+.summary{
+padding:20px;
+}
+
+.job-section{
+padding:20px;
+}
+
+.apply-section{
+padding:20px;
+}
+
+}

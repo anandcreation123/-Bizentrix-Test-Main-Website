@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Careers Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/job.css' %}">
+</head>
+
+<body>
+  <div id="dashboard-main">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <img
+          src="{% if company_links and company_links.logo %}{{ company_links.logo.url }}{% else %}{% static 'images/Logo.png' %}{% endif %}"
+          alt="BIZENTRIX Logo" />
+        <span>{{company_links.name}}</span>
+      </div>
+
+      <nav class="nav">
+        <a href="#summary">Dashboard</a>
+        <a href="#job">Job Details</a>
+        <a href="#apply">Apply</a>
+      </nav>
+    </header>
+
+
+    <!-- SUMMARY SECTION -->
+    <section id="summary" class="summary">
+      {% for r in recruit %}
+      <div class="card">
+        <div class="icon">💼</div>
+        <h3>{{r.title}}</h3>
+        <p>{{r.number}}</p>
+      </div>
+      {% endfor %}
+    </section>
+
+
+    <!-- JOB DETAILS -->
+    <section id="job" class="job-section">
+
+      <h1 class="job-title">{{jobs.heading}}</h1>
+
+      <div class="job-block">
+        <h2>{{jobs.title}}</h2>
+        <p>
+          {{jobs.overview}}
+        </p>
+      </div>
+
+      <div class="job-block">
+        <h2>Key Responsibilities</h2>
+        <ul>
+          <li>{{jobs.responsibilities}}</li>
+
+
+        </ul>
+      </div>
+
+      <div class="job-block">
+        <h2>Required Skills</h2>
+
+        <div class="skills">
+          <span>{{jobs.skills}}</span>
+
+        </div>
+
+      </div>
+
+
+      <div class="job-block">
+        <h2>Qualifications</h2>
+        <ul>
+          <li>{{jobs.qualifications}}</li>
+
+        </ul>
+      </div>
+
+
+      <div class="job-block">
+        <h2>Job Details</h2>
+
+        <div class="job-grid">
+          <div><strong>Location:</strong> {{jobs.location}}</div>
+          <div><strong>Employment:</strong> {{jobs.employment_type}}</div>
+          <div><strong>Experience:</strong> {{jobs.experience}}</div>
+          <div><strong>Salary:</strong> {{jobs.salary}}</div>
+          <div><strong>Department:</strong> {{jobs.department}}</div>
+        </div>
+
+      </div>
+
+
+      <div class="job-block">
+        <h2>Benefits</h2>
+
+        <ul class="benefits">
+          <li>{{jobs.benefits}}</li>
+
+
+        </ul>
+
+      </div>
+
+    </section>
+
+
+    <!-- APPLY FORM -->
+    <section id="apply" class="apply-section">
+
+      <h2>Apply Now</h2>
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <input type="text" name="name" placeholder="Full Name">
+
+        <input type="email" name="email" placeholder="Email">
+
+        <input type="tel" name="phone" placeholder="Phone Number">
+
+        <input type="url" name="portfolio" placeholder="Portfolio / LinkedIn URL">
+
+        <input type="file" name="resume">
+
+        <textarea name="cover_letter" placeholder="Cover Letter"></textarea>
+
+        <button type="submit">Submit Application</button>
+
+      </form>
+    </section>
+  </div>
+
+  <script src="{% static 'js/job.js' %}"></script>
+</body>
+
+</html>

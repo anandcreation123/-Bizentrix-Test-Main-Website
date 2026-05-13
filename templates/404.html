@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Page Not Found | Bizentrix Technologies{% endblock %}
+
+{% block content %}
+<main class="notfound-page">
+  <div class="notfound-404-bg">404</div>
+  <div class="notfound-glow"></div>
+
+  <div class="notfound-content">
+    <h1>Oops!</h1>
+    <p>The page you are looking for doesn't exist or has been moved.</p>
+    <a href="{% url 'home' %}" class="btn btn-primary">
+      Back to Home
+    </a>
+  </div>
+</main>
+{% endblock %}
